@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель управления</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .admin-card { border: none; border-radius: 15px; transition: 0.3s; }
+        .admin-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'admin_dashboard' %}">Админ-панель</a>
+        <a href="{% url 'home' %}" class="btn btn-outline-light btn-sm">Вернуться на сайт</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-4">Обзор магазина</h2>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card admin-card bg-primary text-white p-3 shadow-sm">
+                <h5>Товары</h5>
+                <h2 class="fw-bold">{{ p_count }}</h2>
+                <a href="{% url 'admin_products' %}" class="text-white text-decoration-none small">Управление →</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card bg-success text-white p-3 shadow-sm">
+                <h5>Заказы</h5>
+                <h2 class="fw-bold">{{ o_count }}</h2>
+                <a href="{% url 'admin_orders' %}" class="text-white text-decoration-none small">Смотреть все →</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card bg-info text-white p-3 shadow-sm">
+                <h5>Категории</h5>
+                <h2 class="fw-bold">{{ c_count }}</h2>
+                <a href="{% url 'admin_categories' %}" class="text-white text-decoration-none small">Редактировать →</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card bg-warning text-dark p-3 shadow-sm">
+                <h5>Пользователи</h5>
+                <h2 class="fw-bold">{{ u_count }}</h2>
+                <span class="small">Всего в базе</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card bg-danger text-white p-3 shadow-sm">
+                <h5>Отзывы</h5>
+                <h2 class="fw-bold">{{ r_count }}</h2>
+            <a href="{% url 'admin_reviews' %}" class="text-white text-decoration-none small">Модерация →</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+    <div class="card admin-card bg-dark text-white p-3 shadow-sm">
+        <h5>Бренды</h5>
+        <h2 class="fw-bold">{{ b_count }}</h2>
+        <a href="{% url 'admin_brands' %}" class="text-white text-decoration-none small">Управление →</a>
+    </div>
+</div>
+        <div class="col-md-3 mb-4">
+    <div class="card admin-card bg-secondary text-white p-3 shadow-sm">
+        <h5>Поставщики</h5>
+        <h2 class="fw-bold">{{ s_count }}</h2>
+        <a href="{% url 'admin_suppliers' %}" class="text-white text-decoration-none small">Управление логистикой →</a>
+    </div>
+</div>
+
+<div class="col-md-3 mb-4">
+    <div class="card admin-card bg-dark text-white p-3 shadow-sm">
+        <h5>Промокоды</h5>
+        <h2 class="fw-bold">{{ pr_count }}</h2>
+        <a href="{% url 'admin_promocodes' %}" class="text-white text-decoration-none small">Маркетинг →</a>
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-5">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">Магазин электроники</a>
+        <div class="d-flex">
+            <a href="{% url 'home' %}" class="btn btn-outline-light me-2">В каталог</a>
+            <a href="{% url 'cart_detail' %}" class="btn btn-outline-info">🛒 Корзина</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>История ваших заказов</h1>
+        <span class="badge bg-primary fs-6">Всего заказов: {{ orders|length }}</span>
+    </div>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <div>
+                    <span class="fw-bold fs-5">Заказ №{{ order.id }}</span>
+                    <span class="text-muted ms-2">от {{ order.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <div>
+                    {% if order.status == 'new' %}
+                        <span class="badge bg-warning text-dark">Новый</span>
+                    {% elif order.status == 'paid' %}
+                        <span class="badge bg-success">Оплачен</span>
+                    {% else %}
+                        <span class="badge bg-primary">Отправлен</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6 class="text-muted mb-3">Состав заказа:</h6>
+                        <ul class="list-group list-group-flush">
+                            {% for item in order.items.all %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                {{ item.product.name }}
+                                <span class="text-muted">{{ item.quantity }} шт. x {{ item.price }} ₽</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-end d-flex flex-column justify-content-center border-start">
+                        <p class="text-muted mb-1">Итоговая сумма:</p>
+                        <h3 class="text-primary fw-bold">{{ order.total_amount }} ₽</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card border-0 shadow-sm p-5 text-center">
+            <h3>Вы еще ничего не заказывали</h3>
+            <a href="{% url 'home' %}" class="btn btn-primary btn-lg mt-3">Перейти за покупками</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
